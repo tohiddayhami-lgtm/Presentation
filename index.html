@@ -886,6 +886,7 @@
     background:
       radial-gradient(ellipse at 70% 30%, rgba(201, 169, 97, 0.06) 0%, transparent 60%),
       linear-gradient(180deg, #1a1a1e 0%, #0e0e10 100%);
+    overflow: visible;
   }
 
   .pos-header {
@@ -911,18 +912,24 @@
     color: var(--cream-soft);
   }
 
-  /* 2x2 Positioning matrix — only abspos children, so flex min-height is 0; without flex-shrink: 0
-     the section flex layout can crush this box to 0 height and all % positions collapse to center */
+  /* 2x2 matrix: only abspos children → no in-flow height; aspect-ratio can fail in nested flex.
+     ::before padding-bottom ties height to width in all engines so % top/left stay correct. */
   .pos-matrix {
     width: 100%;
     max-width: 800px;
     margin: 0 auto;
-    aspect-ratio: 1;
-    flex-shrink: 0;
+    flex: 0 0 auto;
     align-self: center;
     position: relative;
     border: 1px solid rgba(201, 169, 97, 0.3);
     background: rgba(0,0,0,0.3);
+  }
+
+  .pos-matrix::before {
+    content: "";
+    display: block;
+    padding-bottom: 100%;
+    pointer-events: none;
   }
 
   .pos-axis-x, .pos-axis-y {
@@ -1572,7 +1579,6 @@
     .shelf-tags { grid-template-columns: repeat(5, 1fr); gap: 0.3rem; }
     .price-tag .product-name { font-size: 0.45rem; }
     .price-tag .product-price { font-size: 0.85rem; }
-    .pos-matrix { aspect-ratio: 1; }
   }
 
   /* ============ ANIMATIONS ============ */
